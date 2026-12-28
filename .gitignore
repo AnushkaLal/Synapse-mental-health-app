@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# Local Echo thought maps
+/echo-thought-maps.sqlite*
+
 # next.js
 /.next/
 /out/

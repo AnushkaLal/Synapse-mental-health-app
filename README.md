@@ -158,6 +158,31 @@ http://localhost:3000
 
 ---
 
+## Echo Thought Map
+
+`GET /api/echo/{session_id}/thought-map` returns the saved `nodes` and `edges`
+or `404` if no map exists. Each edge references two nodes in the same map.
+Nodes marked `provided` use the entry's words. For a single thought, `open`
+nodes mark categories that the user has yet to describe.
+
+The session schema (#2) and check-in route (#5) are pending. Once check-in
+has saved a session, it can pass its ID and entry to the map helper.
+
+```ts
+import { saveThoughtMapForSession } from "@/lib/echo/thought-map-store";
+
+saveThoughtMapForSession(String(session.id), { worry, pattern });
+```
+
+The helper accepts a worry, a pattern, or both. It stores only the session ID
+and initial graph in `echo-thought-maps.sqlite` (override with
+`ECHO_THOUGHT_MAP_DB`). Retrying a save preserves the original map.
+Use Node.js 22.13+ or 24 LTS for built-in SQLite. Run `npm test` with
+synthetic data in a temporary database. Anyone with a session ID can read
+its map until the app adds access controls.
+
+---
+
 ## Future Improvements
 
 * Better emotional personalization
